@@ -256,9 +256,16 @@ function updateSubnavVisibility(section) {
   if (textsSubnav) textsSubnav.hidden = section !== 'texts' && section !== 'viewer';
 }
 
+let lastSection = null;
+
 async function renderRoute(path) {
   const container = document.getElementById('main-content');
   const section = path[0] || 'works';
+  // 換到別的分頁時，先清掉舊內容並顯示載入中；否則資料回來前，畫面會一直停在上一頁
+  if (lastSection && section !== lastSection) {
+    container.innerHTML = `<div class="placeholder-panel">載入中…</div>`;
+  }
+  lastSection = section;
 
   document.querySelectorAll('.nav-item').forEach((el) => {
     el.classList.toggle('active', el.dataset.nav === (section === 'viewer' ? 'texts' : section));
