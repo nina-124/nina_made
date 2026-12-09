@@ -170,9 +170,19 @@ async function commitPendingImages(items, token) {
   );
 }
 
-async function commitCache(token, message) {
-  const res = await putJsonFile(PRIVATE_REPO, DATA_PATH, cache, sha, token, message);
-  sha = res.content.sha;
+// 儲存一律排隊依序做：背景儲存還沒結束時又有下一次儲存，後者要等前者拿到新的 sha，否則會 409
+let saveChain = Promise.resolve();
+function queueSave(fn) {
+  const run = saveChain.catch(() => {}).then(fn);
+  saveChain = run;
+  return run;
+}
+
+function commitCache(token, message) {
+  return queueSave(async () => {
+    const res = await putJsonFile(PRIVATE_REPO, DATA_PATH, cache, sha, token, message);
+    sha = res.content.sha;
+  });
 }
 
 function notifyEditModeChanged() {
@@ -1136,11 +1146,23 @@ async function renderPatternEditor(container, node, trail, ctx) {
         await rerender();
         return;
       }
-      await commitPendingImages(cache.items, ctx.token);
-      await commitCache(ctx.token, `更新圖解「${node.name}」`);
+      // 先離開編輯模式，儲存在背景進行（寫入 GitHub 要約 1 秒，不讓畫面等）
+      const hash = location.hash;
+      const saving = queueSave(() => commitPendingImages(cache.items, ctx.token)).then(() =>
+        commitCache(ctx.token, `更新圖解「${node.name}」`)
+      );
       editMode = false;
       notifyEditModeChanged();
       await rerender();
+      saving.catch((e) => {
+        alert(`儲存失敗：${e.message}`);
+        // 還停在同一頁才回到編輯模式，讓修改還看得到、可以再按一次儲存
+        if (location.hash === hash) {
+          editMode = true;
+          notifyEditModeChanged();
+          rerender();
+        }
+      });
     } catch (e) {
       alert(e.message);
       editToggle.disabled = false;
