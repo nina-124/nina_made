@@ -979,9 +979,10 @@ a { color: inherit; }
 @media not ((max-width: 720px) or ((hover: none) and (pointer: coarse) and (max-width: 1100px))) {
   .icon-btn.floating-confirm { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 48px; height: 48px; box-shadow: 0 6px 18px rgba(54, 75, 53, 0.35); }
 }
-/* 手機版：✓ 也是浮動，但浮在底部導覽列（含「登出」）上方；比 ▲ 鍵盤鈕（bottom: 84px）再高一格避免重疊 */
+/* 手機版：✓ 也是浮動，位置在底部導覽列最右邊「登出」的正上方；▲ 鍵盤鈕（.ck-open-btn）改到它上面一格避免重疊 */
 @media (max-width: 720px), (hover: none) and (pointer: coarse) and (max-width: 1100px) {
-  .icon-btn.floating-confirm, .icon-btn.float-mobile { position: fixed; right: 16px; bottom: 148px; z-index: 40; width: 52px; height: 52px; box-shadow: 0 6px 18px rgba(54, 75, 53, 0.35); }
+  .ck-open-btn.ck-open-btn { bottom: 144px; } /* 重複 class 提高優先權，因為原本的 .ck-open-btn 寫在檔案後面 */
+  .icon-btn.floating-confirm, .icon-btn.float-mobile { position: fixed; right: 22px; bottom: 76px; z-index: 40; width: 52px; height: 52px; box-shadow: 0 6px 18px rgba(54, 75, 53, 0.35); }
 }
 /* 留出鍵盤高度，讓正在編輯的欄位能捲到鍵盤上方 */
 body.ck-open .main { padding-bottom: 320px; }
