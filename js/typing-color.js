@@ -40,6 +40,18 @@ export function resetColorAtCaret(cell) {
   if (currentTextColor() !== getComputedStyle(cell).color) applyTextColor(cell, null);
 }
 
+// 色盤用的「目前顏色」：游標緊接在逗號後面時，逗號本身雖是黑色，但接著要打的字是最後選的顏色，所以色盤顯示那個顏色
+export function paletteColorAtCaret(cell) {
+  const sel = window.getSelection();
+  if (cell && stickyHex && sel.rangeCount && sel.isCollapsed) {
+    const range = document.createRange();
+    range.selectNodeContents(cell);
+    range.setEnd(sel.anchorNode, sel.anchorOffset);
+    if (/[,，、]\s*$/.test(range.toString())) return stickyHex;
+  }
+  return currentTextColor();
+}
+
 // 最後一次選的字色（null ＝ 黑色／預設）：沒有再點別的顏色之前，新的一列、逗號後面打的字都沿用它
 let stickyHex = null;
 export function setStickyColor(hex) {

@@ -3,7 +3,7 @@ import { ICONS } from '../icons.js';
 import { reorderById, bindDragReorder } from '../drag-reorder.js';
 import { countStitches } from '../stitch-count.js';
 import { initCrochetKeyboard } from '../crochet-keyboard.js';
-import { applyTextColor, bindSeparatorColor, currentTextColor, setStickyColor } from '../typing-color.js';
+import { applyTextColor, bindSeparatorColor, paletteColorAtCaret, setStickyColor } from '../typing-color.js';
 import { TEXT_COLORS } from '../text-colors.js';
 import { withClosingRound } from '../stitch-html.js';
 
@@ -709,7 +709,7 @@ function bindColorPalette(container) {
   const markCurrentColor = () => {
     const cell = closestCellEdit(window.getSelection().anchorNode);
     const inCell = cell && container.contains(cell);
-    const now = inCell ? toHex(currentTextColor()) : null;
+    const now = inCell ? toHex(paletteColorAtCaret(cell)) : null;
     const base = inCell ? toHex(getComputedStyle(cell).color) : null;
     container.querySelectorAll('.color-swatch').forEach((el) => {
       const hex = el.dataset.color === 'default' ? base : el.dataset.color;

@@ -5,7 +5,7 @@ import { PRIVATE_REPO, getJsonFile, putJsonFile } from '../github-api.js';
 import { ICONS } from '../icons.js';
 import { countStitches } from '../stitch-count.js';
 import { parseStitchHtml, sanitizeStitchHtml, colorIndexOf, withClosingRound } from '../stitch-html.js';
-import { applyTextColor, bindSeparatorColor, cellAtCaret, currentTextColor, setStickyColor } from '../typing-color.js';
+import { applyTextColor, bindSeparatorColor, cellAtCaret, paletteColorAtCaret, setStickyColor } from '../typing-color.js';
 import { swallowNextClick } from '../ghost-click.js';
 import { TEXT_COLORS, labelRows, newRow, textRowsToTables, insertInGroup, removeGroup, appendTurn, insertAfterRow } from '../text-rows.js';
 import { listPatternDestinations, addPatternToCategory } from './diagrams.js';
@@ -336,7 +336,7 @@ function mountTableEditor(host, text, { compact = false, onChange = () => {} } =
   // 游標處目前的字色，對應的色點加上外框；游標不在針法欄裡就全部取消
   const markCurrentColor = () => {
     const inCell = cellAtCaret('[data-field="stitch"]');
-    const index = inCell && host.contains(inCell) ? colorIndexOf(currentTextColor()) : undefined;
+    const index = inCell && host.contains(inCell) ? colorIndexOf(paletteColorAtCaret(inCell)) : undefined;
     host.querySelectorAll('[data-add-color]').forEach((el) => el.classList.toggle('is-current', index === Number(el.dataset.addColor)));
     host.querySelectorAll('[data-default-color]').forEach((el) => el.classList.toggle('is-current', index === null));
   };
