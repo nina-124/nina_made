@@ -62,7 +62,11 @@ export function bindSeparatorColor(cell) {
     if (e.inputType === 'insertText' && isSeparator(e.data)) resetColorAtCaret(cell);
   });
   cell.addEventListener('input', (e) => {
-    if (e.inputType === 'insertText' && isSeparator(e.data)) restoreStickyColor(cell);
+    if (e.inputType === 'insertText' && isSeparator(e.data)) {
+      restoreStickyColor(cell);
+      // 上方色盤的「目前顏色」外框要重新判斷：逗號後面接著打的字仍是最後選的顏色，不是黑色
+      document.dispatchEvent(new Event('selectionchange'));
+    }
   });
   // 空白的針法欄取得焦點時（例如新增一列）：接下來打的字用最後選的顏色
   cell.addEventListener('focus', () => {
