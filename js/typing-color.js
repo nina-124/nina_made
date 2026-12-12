@@ -51,6 +51,11 @@ export function restoreStickyColor(cell) {
   if (window.getSelection().isCollapsed) applyTextColor(cell, stickyHex);
 }
 
+// 鉤針鍵盤輸入前呼叫：游標處的字色不是最後選的顏色就先對齊，這樣選了顏色 A 之後連續點的按鍵都是 A
+export function keepStickyColorAtCaret(cell) {
+  if (window.getSelection().isCollapsed) applyTextColor(cell, stickyHex);
+}
+
 // 針法欄的字色：逗號本身一律是預設色（黑色），逗號之後與新的空白欄位接著用最後選的顏色。電腦與手機鍵盤共用
 export function bindSeparatorColor(cell) {
   cell.addEventListener('beforeinput', (e) => {

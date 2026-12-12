@@ -1,4 +1,4 @@
-import { isSeparator, resetColorAtCaret } from './typing-color.js';
+import { isSeparator, resetColorAtCaret, keepStickyColorAtCaret } from './typing-color.js';
 import { swallowNextClick } from './ghost-click.js';
 
 // 觸控裝置專用的鉤針鍵盤：點選圖解表「針法」「總針數」「圈數」欄時從畫面底部彈出，取代手機原生鍵盤。
@@ -90,6 +90,9 @@ function build() {
       if (isSeparator(btn.dataset.ckInsert) && isKeyCell(document.activeElement)) resetColorAtCaret(document.activeElement);
       // 前面已經是逗號就不重複輸入
       if (isSeparator(btn.dataset.ckInsert) && endsWithSeparator(document.activeElement)) return;
+      // 非逗號的按鍵：先把字色對齊最後選的顏色（選了紅色後，連續點的按鍵都要是紅色，不能跳回黑色）
+      const target = document.activeElement;
+      if (!isSeparator(btn.dataset.ckInsert) && isKeyCell(target) && target.dataset.field === 'stitch') keepStickyColorAtCaret(target);
       document.execCommand('insertText', false, btn.dataset.ckInsert);
       // TURN 是「翻面並換下一圈」：文字插入後通知編輯器（圖解文本）接著新增下一圈；沒有編輯器接手時就只是文字
       if (btn.dataset.ckInsert === 'TURN') document.activeElement?.dispatchEvent(new CustomEvent('ck-turn', { bubbles: true }));
