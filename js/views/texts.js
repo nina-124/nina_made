@@ -56,7 +56,7 @@ function bindEditToggle(container, ctx, message, rerender) {
 }
 
 const editToggleHtml = () =>
-  `<button class="icon-btn ${editMode ? 'confirm' : ''}" id="edit-toggle">${editMode ? ICONS.check : ICONS.pencil}</button>`;
+  `<button class="icon-btn ${editMode ? 'confirm float-mobile' : ''}" id="edit-toggle">${editMode ? ICONS.check : ICONS.pencil}</button>`;
 
 // ---------- 彈窗 ----------
 function openModal(title, bodyHtml, submitLabel, onSubmit) {
