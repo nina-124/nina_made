@@ -863,7 +863,7 @@ function bindTableSection(container, table, node, onStructureChange) {
   if (!el) return;
 
   el.querySelectorAll('[contenteditable][data-field]').forEach((cell) => {
-    if (cell.dataset.field === 'stitch') bindSeparatorColor(cell); // 逗號一律黑色
+    if (cell.dataset.field === 'stitch' || cell.dataset.field === 'round') bindSeparatorColor(cell); // 逗號一律黑色；空白欄位（新的一列）沿用最後選的顏色
     cell.addEventListener('input', () => {
       const rowId = cell.closest('[data-row]').dataset.row;
       const row = table.rows.find((r) => r.id === rowId);

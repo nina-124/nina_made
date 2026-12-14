@@ -92,7 +92,7 @@ function build() {
       if (isSeparator(btn.dataset.ckInsert) && endsWithSeparator(document.activeElement)) return;
       // 非逗號的按鍵：先把字色對齊最後選的顏色（選了紅色後，連續點的按鍵都要是紅色，不能跳回黑色）
       const target = document.activeElement;
-      if (!isSeparator(btn.dataset.ckInsert) && isKeyCell(target) && target.dataset.field === 'stitch') keepStickyColorAtCaret(target);
+      if (!isSeparator(btn.dataset.ckInsert) && isKeyCell(target) && target.dataset.field !== 'total') keepStickyColorAtCaret(target);
       document.execCommand('insertText', false, btn.dataset.ckInsert);
       // TURN 是「翻面並換下一圈」：文字插入後通知編輯器（圖解文本）接著新增下一圈；沒有編輯器接手時就只是文字
       if (btn.dataset.ckInsert === 'TURN') document.activeElement?.dispatchEvent(new CustomEvent('ck-turn', { bubbles: true }));
