@@ -47,7 +47,9 @@ export function paletteColorAtCaret(cell) {
     const range = document.createRange();
     range.selectNodeContents(cell);
     range.setEnd(sel.anchorNode, sel.anchorOffset);
-    if (/[,，、]\s*$/.test(range.toString())) return stickyHex;
+    const before = range.toString();
+    // 空白的欄位（新的一列）：接著打的字也是最後選的顏色
+    if (!cell.textContent.trim() || /[,，、]\s*$/.test(before)) return stickyHex;
   }
   return currentTextColor();
 }
@@ -83,7 +85,10 @@ export function bindSeparatorColor(cell) {
   // 空白的針法欄取得焦點時（例如新增一列）：接下來打的字用最後選的顏色
   cell.addEventListener('focus', () => {
     setTimeout(() => {
-      if (document.activeElement === cell && !cell.textContent.trim()) restoreStickyColor(cell);
+      if (document.activeElement === cell && !cell.textContent.trim()) {
+        restoreStickyColor(cell);
+        document.dispatchEvent(new Event('selectionchange')); // 色盤外框重新判斷
+      }
     }, 0);
   });
 }
