@@ -915,6 +915,11 @@ function bindTableSection(container, table, node, onStructureChange) {
   const addRowBtn = el.querySelector('[data-add-row]');
   if (addRowBtn) {
     addRowBtn.addEventListener('click', () => {
+      // 新的一列沿用上一列圈數的顏色（重新整理後「最後選的顏色」會歸零，不能只靠它）
+      const lastRound = [...el.querySelectorAll('[data-row] [data-field="round"]')].pop();
+      const colored = lastRound?.querySelector('[style*="color"]');
+      const m = colored && /rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/.exec(getComputedStyle(colored).color);
+      setStickyColor(m ? `#${[m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, '0')).join('')}` : null);
       table.rows.push({ id: newId(), round: '', stitch: '', total: '' });
       onStructureChange();
     });
