@@ -318,7 +318,7 @@ a { color: inherit; }
 .card-tag {
   position: absolute;
   bottom: 8px;
-  right: 8px;
+  left: 8px;
   background: var(--green-600);
   color: #fff;
   font-size: 11px;
